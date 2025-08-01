@@ -1,0 +1,8 @@
+El navegador proporciona funcionalidad adicional a javascript
+que se denominan Apis del navegador
+- DOM API: document...
+- fetch:
+- Timers: settimeout, 
+- Geolocalizacion: navigator.geolocation.getCurrentPosition()
+- Canvas
+- Web storage

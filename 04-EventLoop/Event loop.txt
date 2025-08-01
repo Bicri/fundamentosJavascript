@@ -1,0 +1,52 @@
+- APIS del navegador: funciones asincronas que se delegan al navegador
+- Memory heap: ahi se almacenan objetos y variables
+- Call stack: LIFO (Ultimo en entrar, primero en salir) se apilan las funciones
+- Callback Queue o Task Queue o Message Queue o Macro Task Queue
+    cuando una api del navegador finaliza, forma el callback, lo encola
+- Micro Task Queue
+    Se encolan las tareas que deben ejecutarse lo antes posible, después de que el call stack
+    esta vacío y antes de que se procesen tareas del Callback Queue. Promise.then() queueMicrotask()
+- Event loop: coordina todo
+                - Verifica si el call stack está vacío
+                - Si está vacío y hay funciones en el callback queue, las mueve al call stack 
+                para ser ejecutadas
+
+
+EJEMPLO:
+console.log('Inicio');
+
+setTimeout(() => {
+  console.log('setTimeout');
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log('Promise 1');
+});
+
+Promise.resolve().then(() => {
+  console.log('Promise 2');
+});
+
+console.log('Fin');
+
+
+https://www.youtube.com/watch?v=eiC58R16hb8
+
+
+
+
+
+
+
+
+
+
+
+
+
+SALIDA:
+Inicio
+Fin
+Promise 1
+Promise 2
+setTimeout
